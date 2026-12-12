@@ -1,0 +1,1 @@
+# pageriff-mcp build checkpoints
