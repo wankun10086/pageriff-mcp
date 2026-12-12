@@ -82,3 +82,9 @@ If access fails, verify the ID, file location, private token and expiry in the s
 ## Development
 
 `npm test` launches an actual stdio client, checks the four tools, and verifies HTTP behavior against a loopback fixture. Do not print diagnostic text to standard output. Follow the build rules in AGENTS.md for maintenance updates.
+
+### End-to-end check
+
+`npm run smoke` exercises a temporary JSON export through the real stdio process. To also check an existing test deployment, set `PAGERIFF_SMOKE_URL` to its origin before running the command. Use a disposable local server when possible. The connected check saves a synthetic design with a fresh owner token, checks all four tools and a second owner's denial, deletes the temporary design, then confirms it is gone. It consumes one write allowance. No personal token or project is needed. A server interruption during cleanup can leave the sample until its expiry.
+
+The maintenance build always runs the offline check, even when this variable is set. The live check is a test fixture outside the adapter. The MCP tools themselves remain read-only.
